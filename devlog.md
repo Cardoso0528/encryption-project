@@ -119,3 +119,70 @@ I am having issues with the decryption it is not return it back to me
 
 End Session: Going for dinner, I have accomplised to finish the encrypt script. I had some problems
 but after some time debugging i found the problem and succcessfully debug it
+
+
+
+## Thought Process for Driver Program
+
+October 19,  5:42 PM
+
+## Thought Process for Driver Program
+
+October 19, 7:53 PM
+
+1)Need to use subprocess  similar to program given to us for logger and encrypt 
+ 	-use pipes so it can talk to both child processes
+	-driver controlls both the logger and enrypt programs
+
+2)first lets plan out how the driver is going to work
+	-driver takes the log file name for the logger
+	-driver then needs to launch Logger.py and Encrypt.py as subprocesses
+	-feed the logfile name into the Logger
+	-Driver needs to make sure which child to call
+	-then log all the actions made into logger
+
+3)We need double check the driver relationship with encrypt and logger
+	- send PASS to Encrypt, log action to Logger
+	- send ENCRYPT to Encrypt, log result in Logger
+	- send DECRYPT to Encrypt, log result to Logger  
+	- send QUIT to both Encrypt and Logger, then exit also Driver
+
+Actual Code:
+	1)first set up the same parsing of the action
+	2)Then lauch both child processes
+	3)create the pipes so the programs can communicate
+	4)Make a loop to read user commands
+	5)determine what childs is being called
+	6)read outcomes from Encrypt and print them out
+	7)send entries to Logger for all actions that happend
+	8)when quit is called close both programs and also driver
+	9)make sure to handle history as well, should display both the encrypted and decrypted
+	10) dont show password
+
+5) Things to watch out for
+	- Need to flush after every write to pipes or messages won't send
+	- Must handle errors if child processes crash
+	- Need to read responses from Encrypt before continuing
+	- Logger doesn't send responses, just writes to file
+	- Make sure to close all pipes and wait for processes to terminate on quit
+
+Problems:
+
+There was so many debugging problems.
+First the history, i did not know how to implement this at first but i needed to first make an array to
+ keep track of the history, then i added the user input and also results from the encrypt/decrypt.
+
+ Another issue I was running into was the pipes were not communicating correctly,
+ at times the pipes would be giving me different outputs because i would connect them wrong.
+
+ Another thing I almost forgot to implement is that i was also storing the password in the history
+
+ Additionally, i forgot the loger does not send responses it just writes to the file
+ so it was at first waiting for a response from the logger process, and not get anything because its a logger
+
+ Finally, also almost forgot i need to handle errors if a child crashes, but also adjusted to that 
+ by adding exception, blocks
+
+End Session: After a long day i finished all three progrms. I succesfully ran and implemented the encryption program.
+I think my driver program could of been a little simpler, but i was not sure if we needed to handle endge cases.
+ulitmatley happy with this last log, and final result of the project.
